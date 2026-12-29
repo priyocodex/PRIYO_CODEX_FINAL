@@ -10986,7 +10986,7 @@ private fun AboutSubScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/FRAF39/PRIYO_CODEX_BETA"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/priyocodex/PRIYO_CODEX_FINAL"))
                             context.startActivity(intent)
                         }
                 ) {
@@ -11013,7 +11013,7 @@ private fun AboutSubScreen(
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "github.com/FRAF39/PRIYO_CODEX_BETA",
+                                    text = "github.com/priyocodex/PRIYO_CODEX_FINAL",
                                     fontSize = 11.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -11034,7 +11034,7 @@ private fun AboutSubScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/FRAF39/PRIYO_CODEX_BETA/releases"))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/priyocodex/PRIYO_CODEX_FINAL/releases"))
                             context.startActivity(intent)
                         }
                 ) {

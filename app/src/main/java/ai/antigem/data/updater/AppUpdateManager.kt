@@ -19,7 +19,11 @@ import java.util.concurrent.TimeUnit
 import ai.antigem.i18n.L
 
 private const val TAG = "AppUpdateManager"
-private const val DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/FRAF39/PRIYO_CODEX_BETA/main/version.json"
+/** The repository where this build is released: version.json and its APK assets come from here. */
+const val RELEASE_REPO = "priyocodex/PRIYO_CODEX_FINAL"
+const val REPO_URL = "https://github.com/$RELEASE_REPO"
+const val RELEASES_URL = "$REPO_URL/releases"
+private const val DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/$RELEASE_REPO/main/version.json"
 // the updater's prefs (UpdateCheckWorker keeps its "last notified" version there too)
 private const val UPDATE_PREFS = "app_update_prefs"
 // the version_code beta updates were turned on at (on a beta build: the beta's own, kept up to date by offNoticeDue)
@@ -139,9 +143,9 @@ class AppUpdateManager(private val context: Context) {
             val changelog = release.changelog
             val isCritical = json.optBoolean("is_critical", false) || (BuildConfig.VERSION_CODE < minSupportedCode)
 
-            // each release (tag v<version>) has the app as PRIYO CODEX-v<version>.apk, the chroot build as
-            // PRIYO CODEX-v<version>-chroot.apk and the x86_64 build as PRIYO CODEX-v<version>-x86_64.apk
-            // (scripts/build_all_apks.sh): an install keeps getting its own kind
+            // each release (tag v<version>) has the app as PRIYO.CODEX-v<version>.apk, the chroot build as
+            // PRIYO.CODEX-v<version>-chroot.apk and the x86_64 build as PRIYO.CODEX-v<version>-x86_64.apk
+            // (GitHub turns the spaces in scripts/build_all_apks.sh's names into dots): an install keeps getting its own kind
             val downloadUrl = apkUrl(remoteVersionName, if (BuildConfig.DEBUG) "-debug" else BuildConfig.APK_SUFFIX)
 
             if (remoteVersionCode > BuildConfig.VERSION_CODE && downloadUrl.isNotBlank()) {
@@ -196,7 +200,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     private fun apkUrl(versionName: String, suffix: String) =
-        "https://github.com/FRAF39/PRIYO_CODEX_BETA/releases/download/v$versionName/PRIYO-CODEX-v$versionName$suffix.apk"
+        "$RELEASES_URL/download/v$versionName/PRIYO.CODEX-v$versionName$suffix.apk"
 
     /** Whether the release file is on GitHub (a release is published before CI has uploaded its APKs). */
     private fun isPublished(url: String): Boolean = try {
@@ -211,7 +215,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     /**
-     * The chroot build (PRIYO CODEX-v<version>-chroot.apk) for an install of the normal build, which has no Ubuntu chroot:
+     * The chroot build (PRIYO.CODEX-v<version>-chroot.apk) for an install of the normal build, which has no Ubuntu chroot:
      * of the newest release when it has one (with beta updates on: the newest beta, see [releaseFor]), else of this app's
      * version. Same app and signing key, so it installs over this one and keeps all data.
      */
