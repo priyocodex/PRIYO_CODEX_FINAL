@@ -7,6 +7,10 @@ edit it by hand.
 For what the app can do today, see the [README](README.md) and the [docs](https://github.com/FRAF39/FRAF1/tree/main/docs/). The whole
 documentation as one text file, for AI tools: [llms-full.txt](https://github.com/FRAF39/FRAF1/blob/main/llms-full.txt).
 
-## 0.1.1 · 2026-12-26
+## 1.0.0 · 2026-12-29
+
+1. PRIYO CODEX v1.0.0: first stable release of PRIYO CODEX FINAL.
+
+## 0.1.2 · 2026-12-29
 
 1. PRIYO CODEX BETA VERSION 0.1: initial fork. Build and runtime verification pending.
