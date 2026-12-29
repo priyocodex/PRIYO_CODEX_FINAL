@@ -6,5 +6,13 @@
     "App updates now come from this build's own repository (priyocodex/PRIYO_CODEX_FINAL) instead of the old beta repository.",
     "The update dialog's GitHub button and Settings repository links now open priyocodex/PRIYO_CODEX_FINAL."
   ],
-  "is_critical": false
+  "is_critical": false,
+  "beta": {
+    "version_code": 184,
+    "version_name": "1.0.2-beta.1",
+    "changelog": [
+      "First beta of v1.0.2 from priyocodex/PRIYO_CODEX_FINAL: same PRIYO CODEX branding, signing key and features, published as a pre-release for testing.",
+      "Enable Get beta updates in Settings → Updates to receive beta APKs from this repository."
+    ]
+  }
 }
