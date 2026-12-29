@@ -88,9 +88,9 @@ jobs:
 
       - name: Build Release APKs
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || '123456' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'antigem' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || '123456' }}
         run: |
           chmod +x gradlew scripts/build_all_apks.sh
           ./scripts/build_all_apks.sh --release
@@ -107,9 +107,9 @@ jobs:
       # updater downloads this file.
       - name: Build chroot Release APK
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || '123456' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'antigem' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || '123456' }}
         run: ./scripts/build_all_apks.sh --release --chroot
 
       - name: Save chroot R8 mapping
@@ -122,9 +122,9 @@ jobs:
       # which the runner has (ANDROID_NDK_HOME).
       - name: Build x86_64 Release APK
         env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || '123456' }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'antigem' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || '123456' }}
         run: ./scripts/build_all_apks.sh --release --x86_64
 
       - name: Save x86_64 R8 mapping
