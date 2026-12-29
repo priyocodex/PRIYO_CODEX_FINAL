@@ -1,0 +1,1 @@
+Terminal hidden from overview and switcher; chat/IDE navigation callbacks disabled; terminal view redirected to chat; launcher onboarding suppressed. Linux backend unchanged. Standalone launcher settings and other entry points may remain. No Android build or runtime test.

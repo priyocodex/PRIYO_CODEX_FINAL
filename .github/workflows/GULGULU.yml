@@ -1,0 +1,74 @@
+name: PRIYO debug APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Restore missing Termux sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f termux-am/app/src/main/AndroidManifest.xml ]; then
+            if git ls-files --stage termux-am | grep -q '^160000 '; then
+              echo "::error::Tracked TermuxAm submodule failed to initialize."
+              exit 1
+            fi
+            echo "::warning::ZIP has no pinned TermuxAm revision; using upstream default branch."
+            rm -rf termux-am
+            git clone --depth 1 https://github.com/termux/TermuxAm.git termux-am
+          fi
+          if [ ! -f termux-terminal-emulator/terminal-emulator/src/main/jni/Android.mk ]; then
+            if git ls-files --stage termux-terminal-emulator | grep -q '^160000 '; then
+              echo "::error::Tracked termux-app submodule failed to initialize."
+              exit 1
+            fi
+            echo "::warning::ZIP has no pinned termux-app revision; using upstream default branch."
+            rm -rf termux-terminal-emulator
+            git clone --depth 1 https://github.com/termux/termux-app.git termux-terminal-emulator
+          fi
+          git -C termux-am rev-parse HEAD
+          git -C termux-terminal-emulator rev-parse HEAD
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: agy_ide_bridge/go.mod
+          cache-dependency-path: agy_ide_bridge/go.sum
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PRIYO-debug-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7

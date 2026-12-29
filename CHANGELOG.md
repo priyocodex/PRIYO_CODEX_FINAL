@@ -1,0 +1,12 @@
+# PRIYO CODEX changelog
+
+Every change in every PRIYO CODEX release, newest first: the stable releases and the betas before them (marked *beta*).
+This file is made from the history of `version.json` by `scripts/changelog_history.py` after each release: don't
+edit it by hand.
+
+For what the app can do today, see the [README](README.md) and the [docs](https://github.com/FRAF39/FRAF1/tree/main/docs/). The whole
+documentation as one text file, for AI tools: [llms-full.txt](https://github.com/FRAF39/FRAF1/blob/main/llms-full.txt).
+
+## 0.1.1 · 2026-12-26
+
+1. PRIYO CODEX BETA VERSION 0.1: initial fork. Build and runtime verification pending.

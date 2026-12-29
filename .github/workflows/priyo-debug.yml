@@ -1,0 +1,29 @@
+name: PRIYO CODEX debug build (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Termux sources are bundled in the source ZIP; do not fetch moving upstream branches.
+      - name: Check bundled Termux source files
+        run: |
+          test -f termux-am/app/src/main/AndroidManifest.xml
+          test -f termux-terminal-emulator/terminal-emulator/src/main/jni/Android.mk
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: agy_ide_bridge/go.mod
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: priyo-codex-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

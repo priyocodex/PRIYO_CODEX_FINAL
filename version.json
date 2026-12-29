@@ -1,0 +1,10 @@
+
+{
+  "version_code": 170,
+  "version_name": "0.1.2",
+  "min_supported_version_code": 2,
+  "changelog": [
+    "PRIYO CODEX BETA VERSION 0.1: initial fork. Build and runtime verification pending."
+  ],
+  "is_critical": false
+}

@@ -1,0 +1,63 @@
+name: Auto Unzip to Root
+
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+
+jobs:
+  unzip-to-root:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip and place everything into root directory
+        run: |
+          shopt -s dotglob nullglob
+
+          mapfile -d '' zip_files < <(find . -maxdepth 4 -type f -name "*.zip" ! -path "./.git/*" -print0)
+
+          if [ ${#zip_files[@]} -eq 0 ]; then
+            echo "No .zip files found."
+            exit 0
+          fi
+
+          mkdir -p .unzip_tmp
+
+          for zip_path in "${zip_files[@]}"; do
+            echo "Unzipping: $zip_path"
+            work_dir=".unzip_tmp/extract_$RANDOM"
+            mkdir -p "$work_dir"
+
+            unzip -o "$zip_path" -d "$work_dir"
+
+            for item in "$work_dir"/*; do
+              base_name=$(basename "$item")
+              if [ "$base_name" != ".git" ] && [ "$base_name" != ".github" ] && [ "$base_name" != "__MACOSX" ]; then
+                rm -rf "./$base_name"
+                mv "$item" "./$base_name"
+              fi
+            done
+
+            rm -f "$zip_path"
+            rm -rf "$work_dir"
+          done
+
+          rm -rf .unzip_tmp
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [[ -n $(git status --porcelain) ]]; then
+            git add -A
+            git commit -m "Unzip files and folders to root and delete zip"
+            git push
+          else
+            echo "No changes to commit."
+          fi
